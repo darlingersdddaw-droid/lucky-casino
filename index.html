@@ -1,1 +1,66 @@
 
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10091e"><title>Lucky Casino</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#10091e;--panel:#211238;--purple:#a855f7;--pink:#ec4899;--text:#f7efff;--muted:#c5afd9}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#42145e 0,#10091e 58%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:520px;margin:auto;padding:20px 16px 36px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+h1{font-size:23px;letter-spacing:2px;margin:0;color:#e8caff;text-shadow:0 0 16px #a855f7}.pill{background:#3a2057;border:1px solid #7542a0;border-radius:99px;padding:7px 11px;font-size:12px;color:#e8caff}
+.balance{background:linear-gradient(135deg,#351653,#211238);border:1px solid #9252c2;border-radius:20px;padding:18px;text-align:center;box-shadow:0 0 28px #8b2be655}
+.small{font-size:12px;color:var(--muted);letter-spacing:1px}.amount{font-size:32px;font-weight:800;margin:4px 0}.section-title{font-size:17px;margin:22px 0 12px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px}.game{border:1px solid #59327a;background:linear-gradient(145deg,#32194d,#211238);border-radius:17px;padding:17px 12px;text-align:center;cursor:pointer;color:var(--text);font:inherit}.game.active{outline:2px solid var(--purple);box-shadow:0 0 20px #a855f744}.emoji{font-size:32px;display:block;margin-bottom:7px}.muted{font-size:12px;color:var(--muted);margin-top:4px}
+.machine{margin-top:16px;background:linear-gradient(155deg,#29123f,#160d25);border:1px solid #8a45b5;border-radius:22px;padding:18px;text-align:center;box-shadow:0 0 30px #9d38d633,inset 0 0 20px #a855f711}
+.machine-title{font-weight:800;letter-spacing:2px;color:#e8caff;text-shadow:0 0 12px #a855f7}
+.reels-frame{padding:12px;background:linear-gradient(135deg,#4a2267,#170d25);border:2px solid #a855f7;border-radius:18px;margin:15px 0;box-shadow:0 0 20px #a855f766,inset 0 0 15px #0008}
+.reels{display:flex;justify-content:center;gap:9px}.reel{width:clamp(68px,21vw,88px);height:clamp(76px,23vw,96px);display:grid;place-items:center;background:linear-gradient(180deg,#fff8ff,#e7d4f5);color:#28113b;border:3px solid #d6b3f0;border-radius:14px;font-size:clamp(36px,10vw,48px);box-shadow:inset 0 -7px 0 #c6a3df,0 4px 12px #0008;overflow:hidden}
+.reel.spinning{animation:reelShake .12s linear infinite;filter:blur(1px)}@keyframes reelShake{0%{transform:translateY(-4px)}50%{transform:translateY(4px)}100%{transform:translateY(-4px)}}
+.reel.win{animation:winPulse .55s ease-in-out 3;box-shadow:0 0 22px #f7d66a,inset 0 -7px 0 #c6a3df}@keyframes winPulse{50%{transform:scale(1.09);filter:brightness(1.25)}}
+.lever{font-size:12px;color:#d9b8ef;margin-top:8px}.result{min-height:30px;color:#f0c7ff;font-weight:750;margin:8px 0}
+button{border:0;border-radius:13px;padding:13px 16px;background:linear-gradient(90deg,#9333ea,#db36a5);color:white;font-weight:750;font-size:15px;cursor:pointer;width:100%;box-shadow:0 5px 16px #a855f733}button:disabled{opacity:.55;cursor:wait}.controls{display:flex;gap:10px;margin-top:12px}.controls button{flex:1}.secondary{background:#39224f;border:1px solid #69418a;box-shadow:none}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.nav div{background:#211238;border:1px solid #42245f;border-radius:12px;text-align:center;padding:11px 4px;font-size:12px;color:#dfc8f2}.notice{font-size:12px;line-height:1.45;color:#c5afd9;text-align:center;margin-top:16px}
+</style></head>
+<body><main>
+<div class="top"><h1>LUCKY CASINO</h1><span class="pill">DEMO • VIP</span></div>
+<section class="balance"><div class="small">ТВОЙ ВИРТУАЛЬНЫЙ БАЛАНС</div><div class="amount" id="balance">10 000 🪙</div><div class="small">Только игровые монеты — без денежных ставок</div></section>
+<div class="section-title">Выбери игру</div>
+<div class="games"><button class="game active" id="slotTab"><span class="emoji">🎰</span>Слоты<div class="muted">Анимированный автомат</div></button><button class="game" id="wheelTab"><span class="emoji">🎡</span>Колесо<div class="muted">Колесо удачи</div></button></div>
+<section class="machine" id="machine">
+<div class="machine-title" id="gameTitle">✦ LUCKY SLOTS ✦</div>
+<div class="reels-frame"><div class="reels"><div class="reel" id="r1">🍒</div><div class="reel" id="r2">⭐</div><div class="reel" id="r3">💎</div></div><div class="lever" id="hint">ТРИ ОДИНАКОВЫХ СИМВОЛА = ДЖЕКПОТ</div></div>
+<div class="result" id="result">Нажми «Крутить» и испытай удачу!</div>
+<div class="controls"><button class="secondary" id="bet">Ставка: 100</button><button id="play">🎰 Крутить</button></div>
+</section>
+<div class="nav"><div>👤 Профиль</div><div>🎁 Бонусы</div><div>🏆 Рейтинг</div></div>
+<p class="notice">Демонстрационная игра на виртуальные монеты. Монеты не имеют денежной стоимости, не продаются и не выводятся. Результаты случайны.</p>
+</main>
+<script>
+const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand()}
+let balance=10000,bet=100,mode='slots',busy=false;const symbols=['🍒','⭐','💎','🍀','7️⃣','🔔'];const $=id=>document.getElementById(id);
+function render(){$('balance').textContent=balance.toLocaleString('ru-RU')+' 🪙';$('bet').textContent='Ставка: '+bet}
+$('bet').onclick=()=>{if(busy)return;bet=bet===100?250:bet===250?500:100;render()};
+function randomSymbol(){return symbols[Math.floor(Math.random()*symbols.length)]}
+function spinSlots(){
+ if(busy)return;if(balance<bet){$('result').textContent='Недостаточно виртуальных монет';return}
+ busy=true;balance-=bet;render();$('play').disabled=true;$('bet').disabled=true;$('result').textContent='Барабаны вращаются…';
+ const reels=[$('r1'),$('r2'),$('r3')];reels.forEach((r,i)=>{r.classList.remove('win');r.classList.add('spinning')});
+ const final=[randomSymbol(),randomSymbol(),randomSymbol()];
+ reels.forEach((r,i)=>{let ticks=0;const interval=setInterval(()=>{r.textContent=randomSymbol();ticks++;if(ticks>=13+i*7){clearInterval(interval);r.textContent=final[i];r.classList.remove('spinning');if(i===2)finishSlots(final,reels)}},75)});
+}
+function finishSlots(a,reels){
+ let win=0,msg='Почти! Попробуй ещё раз.';
+ if(a[0]===a[1]&&a[1]===a[2]){win=bet*10;msg='✨ ДЖЕКПОТ! ТРИ В ОДИН РЯД! +'+win+' 🪙'}
+ else if(a[0]===a[1]||a[1]===a[2]||a[0]===a[2]){win=bet*2;msg='🎉 Совпадение! Твой выигрыш: +'+win+' 🪙'}
+ balance+=win;$('result').textContent=msg;if(win)reels.forEach(r=>r.classList.add('win'));render();busy=false;$('play').disabled=false;$('bet').disabled=false;
+}
+$('play').onclick=()=>{
+ if(mode==='slots'){spinSlots();return}
+ if(busy)return;if(balance<bet){$('result').textContent='Недостаточно виртуальных монет';return}
+ balance-=bet;const n=Math.floor(Math.random()*10),win=n===7?bet*5:n>=5?bet*2:0;balance+=win;$('r1').textContent='🎡';$('r2').textContent=String(n);$('r3').textContent=n===7?'💎':'✨';$('result').textContent=win?'Колесо принесло '+win+' 🪙':'Выпало '+n+'. Выигрыша нет';render();
+};
+function setMode(m){if(busy)return;mode=m;$('slotTab').classList.toggle('active',m==='slots');$('wheelTab').classList.toggle('active',m==='wheel');$('gameTitle').textContent=m==='slots'?'✦ LUCKY SLOTS ✦':'✦ WHEEL OF LUCK ✦';$('hint').textContent=m==='slots'?'ТРИ ОДИНАКОВЫХ СИМВОЛА = ДЖЕКПОТ':'7 = x5 • 5–9 = x2';$('result').textContent=m==='slots'?'Нажми «Крутить» и испытай удачу!':'Нажми «Играть», чтобы запустить колесо';$('play').textContent=m==='slots'?'🎰 Крутить':'🎡 Играть';if(m==='slots'){ $('r1').textContent='🍒';$('r2').textContent='⭐';$('r3').textContent='💎'}else{$('r1').textContent='🎡';$('r2').textContent='?';$('r3').textContent='✨'}}
+$('slotTab').onclick=()=>setMode('slots');$('wheelTab').onclick=()=>setMode('wheel');render();
+</script></body></html>
