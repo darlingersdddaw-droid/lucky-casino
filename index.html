@@ -25,7 +25,7 @@ button{border:0;border-radius:13px;padding:13px 16px;background:linear-gradient(
 </style></head>
 <body><main>
 <div class="top"><h1>LUCKY CASINO</h1><span class="pill">DEMO • VIP</span></div>
-<section class="balance"><div class="small">пополни баланс</div><div class="amount" id="balance">10 000 🪙</div><div class="small">Только игровые монеты — без денежных ставок</div></section>
+<section class="balance"><div class="small">пополни баланс</div><div class="amount" id="balance">100🪙</div><div class="small">Только игровые монеты — без денежных ставок</div></section>
 <div class="section-title">Выбери игру</div>
 <div class="games"><button class="game active" id="slotTab"><span class="emoji">🎰</span>Слоты<div class="muted">Анимированный автомат</div></button><button class="game" id="wheelTab"><span class="emoji">🎡</span>Колесо<div class="muted">Колесо удачи</div></button></div>
 <section class="machine" id="machine">
@@ -51,7 +51,7 @@ function spinSlots(){
  reels.forEach((r,i)=>{let ticks=0;const interval=setInterval(()=>{r.textContent=randomSymbol();ticks++;if(ticks>=13+i*7){clearInterval(interval);r.textContent=final[i];r.classList.remove('spinning');if(i===2)finishSlots(final,reels)}},75)});
 }
 function finishSlots(a,reels){
- let win=0,msg='Почти! ну ты ебаный лох.';
+ let win=0,msg='ну ты ебаный лох.';
  if(a[0]===a[1]&&a[1]===a[2]){win=bet*10;msg='✨ ДЖЕКПОТ! ТРИ В ОДИНРЯД! +'+win+' 🪙'}
  else if(a[0]===a[1]||a[1]===a[2]||a[0]===a[2]){win=bet*2;msg='🎉 Совпадение! Твой выигрыш: +'+win+' 🪙'}
  balance+=win;$('result').textContent=msg;if(win)reels.forEach(r=>r.classList.add('win'));render();busy=false;$('play').disabled=false;$('bet').disabled=false;
