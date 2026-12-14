@@ -44,7 +44,7 @@ function render(){$('balance').textContent=balance.toLocaleString('ru-RU')+' �
 $('bet').onclick=()=>{if(busy)return;bet=bet===100?250:bet===250?500:100;render()};
 function randomSymbol(){return symbols[Math.floor(Math.random()*symbols.length)]}
 function spinSlots(){
- if(busy)return;if(balance<bet){$('result').textContent='Недостаточно виртуальных монет';return}
+ if(busy)return;if(balance<bet){$('result').textContent='нищий сын бляди';return}
  busy=true;balance-=bet;render();$('play').disabled=true;$('bet').disabled=true;$('result').textContent='Барабаны вращаются…';
  const reels=[$('r1'),$('r2'),$('r3')];reels.forEach((r,i)=>{r.classList.remove('win');r.classList.add('spinning')});
  const final=[randomSymbol(),randomSymbol(),randomSymbol()];
