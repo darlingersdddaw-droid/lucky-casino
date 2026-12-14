@@ -29,7 +29,7 @@ button{border:0;border-radius:13px;padding:13px 16px;background:linear-gradient(
 <div class="section-title">Выбери игру</div>
 <div class="games"><button class="game active" id="slotTab"><span class="emoji">🎰</span>Слоты<div class="muted">Анимированный автомат</div></button><button class="game" id="wheelTab"><span class="emoji">🎡</span>Колесо<div class="muted">Колесо удачи</div></button></div>
 <section class="machine" id="machine">
-<div class="machine-title" id="gameTitle">✦ LUCKY SLOTS ✦</div>
+<div class="machine-title" id="gameTitle">✦ SLOTS ✦</div>
 <div class="reels-frame"><div class="reels"><div class="reel" id="r1">🍒</div><div class="reel" id="r2">⭐</div><div class="reel" id="r3">💎</div></div><div class="lever" id="hint">ТРИ ОДИНАКОВЫХ СИМВОЛА = ДЖЕКПОТ</div></div>
 <div class="result" id="result">Нажми «Крутить» и испытай удачу!</div>
 <div class="controls"><button class="secondary" id="bet">Ставка: 100</button><button id="play">🎰 Крутить</button></div>
@@ -51,7 +51,7 @@ function spinSlots(){
  reels.forEach((r,i)=>{let ticks=0;const interval=setInterval(()=>{r.textContent=randomSymbol();ticks++;if(ticks>=13+i*7){clearInterval(interval);r.textContent=final[i];r.classList.remove('spinning');if(i===2)finishSlots(final,reels)}},75)});
 }
 function finishSlots(a,reels){
- let win=0,msg='Почти! Попробуй ещё раз.';
+ let win=0,msg='Почти! ну ты ебаный лох.';
  if(a[0]===a[1]&&a[1]===a[2]){win=bet*10;msg='✨ ДЖЕКПОТ! ТРИ В ОДИН РЯД! +'+win+' 🪙'}
  else if(a[0]===a[1]||a[1]===a[2]||a[0]===a[2]){win=bet*2;msg='🎉 Совпадение! Твой выигрыш: +'+win+' 🪙'}
  balance+=win;$('result').textContent=msg;if(win)reels.forEach(r=>r.classList.add('win'));render();busy=false;$('play').disabled=false;$('bet').disabled=false;
