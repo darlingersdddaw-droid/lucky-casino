@@ -52,7 +52,7 @@ function spinSlots(){
 }
 function finishSlots(a,reels){
  let win=0,msg='Почти! ну ты ебаный лох.';
- if(a[0]===a[1]&&a[1]===a[2]){win=bet*10;msg='✨ ДЖЕКПОТ! ТРИ В ОДИН РЯД! +'+win+' 🪙'}
+ if(a[0]===a[1]&&a[1]===a[2]){win=bet*10;msg='✨ ДЖЕКПОТ! ТРИ В ОДИНРЯД! +'+win+' 🪙'}
  else if(a[0]===a[1]||a[1]===a[2]||a[0]===a[2]){win=bet*2;msg='🎉 Совпадение! Твой выигрыш: +'+win+' 🪙'}
  balance+=win;$('result').textContent=msg;if(win)reels.forEach(r=>r.classList.add('win'));render();busy=false;$('play').disabled=false;$('bet').disabled=false;
 }
