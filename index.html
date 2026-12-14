@@ -25,7 +25,7 @@ button{border:0;border-radius:13px;padding:13px 16px;background:linear-gradient(
 </style></head>
 <body><main>
 <div class="top"><h1>LUCKY CASINO</h1><span class="pill">DEMO • VIP</span></div>
-<section class="balance"><div class="small">ТВОЙ ВИРТУАЛЬНЫЙ БАЛАНС</div><div class="amount" id="balance">10 000 🪙</div><div class="small">Только игровые монеты — без денежных ставок</div></section>
+<section class="balance"><div class="small">пополни баланс</div><div class="amount" id="balance">10 000 🪙</div><div class="small">Только игровые монеты — без денежных ставок</div></section>
 <div class="section-title">Выбери игру</div>
 <div class="games"><button class="game active" id="slotTab"><span class="emoji">🎰</span>Слоты<div class="muted">Анимированный автомат</div></button><button class="game" id="wheelTab"><span class="emoji">🎡</span>Колесо<div class="muted">Колесо удачи</div></button></div>
 <section class="machine" id="machine">
@@ -39,7 +39,7 @@ button{border:0;border-radius:13px;padding:13px 16px;background:linear-gradient(
 </main>
 <script>
 const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand()}
-let balance=10000,bet=100,mode='slots',busy=false;const symbols=['🍒','⭐','💎','🍀','7️⃣','🔔'];const $=id=>document.getElementById(id);
+let balance=100000,bet=100,mode='slots',busy=false;const symbols=['🍒','⭐','💎','🍀','7️⃣','🔔'];const $=id=>document.getElementById(id);
 function render(){$('balance').textContent=balance.toLocaleString('ru-RU')+' 🪙';$('bet').textContent='Ставка: '+bet}
 $('bet').onclick=()=>{if(busy)return;bet=bet===100?250:bet===250?500:100;render()};
 function randomSymbol(){return symbols[Math.floor(Math.random()*symbols.length)]}
