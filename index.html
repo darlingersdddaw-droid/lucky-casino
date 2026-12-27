@@ -1,488 +1,202 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101126">
-  <title>Lucky Games</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #101126;
-      color: #f7f6ff;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      min-height: 100vh;
-      margin: 0;
-      padding: 24px 16px;
-      background:
-        radial-gradient(ellipse at top, #29245a 0%, transparent 55%),
-        #101126;
-    }
-
-    main {
-      width: min(100%, 520px);
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 24px;
-    }
-
-    .balance {
-      padding: 10px 14px;
-      border: 1px solid #4c4776;
-      border-radius: 14px;
-      background: #201e3b;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .games {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    button {
-      font: inherit;
-      color: inherit;
-      cursor: pointer;
-    }
-
-    .game,
-    .machine,
-    .nav > div {
-      border: 1px solid #39365e;
-      border-radius: 18px;
-      background: #1a1931;
-    }
-
-    .game {
-      padding: 14px;
-      text-align: left;
-      transition: border-color .2s, background .2s;
-    }
-
-    .game.active {
-      border-color: #a68bff;
-      background: #29244d;
-    }
-
-    .emoji {
-      display: block;
-      margin-bottom: 5px;
-      font-size: 24px;
-    }
-
-    .muted {
-      color: #aaa7c5;
-      font-size: 13px;
-    }
-
-    .machine {
-      padding: 22px;
-      text-align: center;
-      box-shadow: 0 18px 60px #0005;
-    }
-
-    .machine-title {
-      margin-bottom: 18px;
-      color: #d5c5ff;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
-
-    .reels-frame {
-      padding: 16px;
-      border: 2px solid #7865c7;
-      border-radius: 18px;
-      background: linear-gradient(145deg, #302b55, #211d3e);
-    }
-
-    .reels {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .reel {
-      display: grid;
-      min-height: 88px;
-      place-items: center;
-      border: 1px solid #514979;
-      border-radius: 14px;
-      background: #121225;
-      font-size: 42px;
-    }
-
-    .reel.spinning {
-      animation: shake .12s infinite alternate;
-    }
-
-    .reel.win {
-      border-color: #f7d66a;
-      box-shadow: 0 0 18px #f7d66a88;
-    }
-
-    @keyframes shake {
-      from { transform: translateY(-2px); }
-      to { transform: translateY(2px); }
-    }
-
-    .lever {
-      margin-top: 12px;
-      color: #c6bfdc;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .6px;
-    }
-
-    .result {
-      min-height: 48px;
-      display: grid;
-      place-items: center;
-      padding: 12px 4px;
-      color: #eeeaff;
-    }
-
-    .controls {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr;
-      gap: 10px;
-    }
-
-    .controls button {
-      min-height: 48px;
-      border: 0;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #a36bff, #7048dd);
-      font-weight: 800;
-    }
-
-    .controls .secondary {
-      border: 1px solid #514979;
-      background: #292642;
-    }
-
-    button:disabled {
-      cursor: not-allowed;
-      opacity: .6;
-    }
-
-    .nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 16px;
-      text-align: center;
-    }
-
-    .nav > div {
-      padding: 12px 6px;
-      color: #d5d1e8;
-      font-size: 13px;
-    }
-
-    .notice {
-      margin: 16px 4px 0;
-      color: #aaa7c5;
-      font-size: 12px;
-      line-height: 1.5;
-      text-align: center;
-    }
-
-    @media (max-width: 380px) {
-      body { padding: 16px 10px; }
-      .machine { padding: 16px; }
-           .reel { min-height: 72px; font-size: 36px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucky Games</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;padding:22px 14px;background:radial-gradient(ellipse at top,#29245a,transparent 55%),#101126;color:#f5f2ff;font:16px system-ui,sans-serif}
+main{max-width:520px;margin:auto}
+header,.hand-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{margin-bottom:20px}h1{font-size:24px;margin:0}
+.balance,.game,.panel,.nav div{border:1px solid #39365e;border-radius:15px;background:#1a1931}
+.balance{padding:10px 13px;font-weight:bold;white-space:nowrap}
+.games,.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+button,select{font:inherit;color:inherit}button{cursor:pointer}
+.game{padding:10px 8px;text-align:left;transition:.2s}
+.game:hover{transform:translateY(-2px)}
+.game.active{border-color:#a68bff;background:#29244d;box-shadow:0 0 18px #a68bff22}
+.emoji{display:block;font-size:23px;margin-bottom:4px}.muted{font-size:11px;color:#aaa7c5}
+.panel{padding:20px;text-align:center;box-shadow:0 18px 50px #0005;animation:in .3s ease}
+.title{font-size:19px;font-weight:800;letter-spacing:2px;color:#d5c5ff;margin-bottom:16px}
+.frame{padding:14px;border:2px solid #7865c7;border-radius:17px;background:linear-gradient(145deg,#302b55,#211d3e)}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.reel{display:grid;place-items:center;min-height:78px;border:1px solid #514979;border-radius:13px;background:#121225;font-size:40px}
+.reel.spin{animation:shake .12s infinite alternate}.reel.win{border-color:#f7d66a;animation:pop .5s infinite alternate}
+.hint{margin-top:10px;font-size:11px;color:#c6bfdc;font-weight:bold}
+.result,.bjmsg{min-height:48px;display:grid;place-items:center;padding:10px 3px}
+.controls,.bjcontrols{display:grid;grid-template-columns:1fr 1.3fr;gap:9px}
+.controls button,.bjcontrols button{min-height:46px;border:0;border-radius:12px;background:linear-gradient(135deg,#a36bff,#7048dd);font-weight:bold}
+.controls .secondary,.bjcontrols .secondary{border:1px solid #514979;background:#292642}
+button:disabled{opacity:.55;cursor:not-allowed}
+.wheelstage{position:relative;width:min(250px,75vw);aspect-ratio:1;margin:8px auto 16px}
+.wheel{position:absolute;inset:0;border:7px solid #7865c7;border-radius:50%;background:conic-gradient(#ffcf5c 0 45deg,#7754d8 45deg 90deg,#ef6385 90deg 135deg,#3bbaaa 135deg 180deg,#ffcf5c 180deg 225deg,#7754d8 225deg 270deg,#ef6385 270deg 315deg,#3bbaaa 315deg);box-shadow:0 0 25px #0008;transition:transform 3s cubic-bezier(.12,.72,.12,1)}
+.wheel:after{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;border:4px solid #d5c5ff;border-radius:50%;background:#211d3e;transform:translate(-50%,-50%)}
+.pointer{position:absolute;z-index:2;top:-9px;left:50%;border:14px solid transparent;border-bottom:27px solid #fff1a8;transform:translateX(-50%)}
+.wheel span{position:absolute;top:50%;left:50%;font-size:20px;transform-origin:0 0}
+.wheel span:nth-child(1){transform:rotate(22.5deg) translate(72px) rotate(-22.5deg)}
+.wheel span:nth-child(2){transform:rotate(67.5deg) translate(72px) rotate(-67.5deg)}
+.wheel span:nth-child(3){transform:rotate(112.5deg) translate(72px) rotate(-112.5deg)}
+.wheel span:nth-child(4){transform:rotate(157.5deg) translate(72px) rotate(-157.5deg)}
+.wheel span:nth-child(5){transform:rotate(202.5deg) translate(72px) rotate(-202.5deg)}
+.wheel span:nth-child(6){transform:rotate(247.5deg) translate(72px) rotate(-247.5deg)}
+.wheel span:nth-child(7){transform:rotate(292.5deg) translate(72px) rotate(-292.5deg)}
+.wheel span:nth-child(8){transform:rotate(337.5deg) translate(72px) rotate(-337.5deg)}
+.blackjack{text-align:left}.hand{margin:14px 0}.hand-title{margin-bottom:7px;color:#d5d1e8;font-weight:bold}
+.cards{display:flex;flex-wrap:wrap;gap:7px;min-height:72px}
+.card{display:grid;place-items:center;width:50px;height:70px;border-radius:9px;background:#f4f1ff;color:#17152a;font-size:19px;font-weight:bold;box-shadow:0 4px 10px #0003;animation:deal .25s ease}
+.red{color:#d63d62!important}
+.cover{border:1px solid #a68bff;background:repeating-linear-gradient(135deg,#7657c9 0 8px,#513d98 8px 16px);color:white}
+.bjcontrols{grid-template-columns:1fr 1fr;margin-top:10px}
+.bjcontrols select{grid-column:1/-1;min-height:44px;padding:8px;border:1px solid #514979;border-radius:11px;background:#292642;color:white}
+.nav{margin:14px 0 0}.nav div{text-align:center;padding:11px 5px;font-size:13px;color:#d5d1e8}
+.note{text-align:center;color:#aaa7c5;font-size:11px;line-height:1.5;margin:14px 4px}
+@keyframes shake{to{transform:translateY(3px)}}@keyframes pop{to{transform:scale(1.05)}}@keyframes in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@keyframes deal{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media(max-width:380px){body{padding:14px 9px}.panel{padding:15px}.reel{min-height:67px;font-size:34px}.game{font-size:13px}.wheel span{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>🎮 Lucky Games</h1>
-      <div class="balance" id="balance">100 000 🪙</div>
-    </header>
+<main>
+<header><h1>Lucky Games</h1><div class="balance">Баланс: <span id="balance">1000</span> 🪙</div></header>
 
-    <div class="games">
-      <button class="game active" id="slotTab" type="button">
-        <span class="emoji">🎰</span>
-        Слоты
-        <div class="muted">Анимированный автомат</div>
-      </button>
-      <button class="game" id="wheelTab" type="button">
-        <span class="emoji">🎡</span>
-        Колесо
-        <div class="muted">Колесо удачи</div>
-      </button>
-    </div>
+<div class="games">
+<button class="game active" data-game="slots"><span class="emoji">🎰</span>Слоты<div class="muted">Автомат</div></button>
+<button class="game" data-game="wheel"><span class="emoji">🎡</span>Колесо<div class="muted">Удача</div></button>
+<button class="game" data-game="bj"><span class="emoji">🂡</span>Блэкджек<div class="muted">Против дилера</div></button>
+</div>
 
-    <section class="machine">
-      <div class="machine-title" id="gameTitle">✦ LUCKY SLOTS ✦</div>
+<section class="panel" id="slots">
+<div class="title">✦ LUCKY SLOTS ✦</div>
+<div class="frame"><div class="reels"><div class="reel" id="r1">🍒</div><div class="reel" id="r2">⭐️</div><div class="reel" id="r3">💎</div></div><div class="hint">ТРИ ОДИНАКОВЫХ СИМВОЛА = ДЖЕКПОТ</div></div>
+<div class="result" id="smsg">Нажми «Крутить» и испытай удачу!</div>
+<div class="controls"><button class="secondary" id="sbet">Ставка: 100</button><button id="splay">🎰 Крутить</button></div>
+</section>
 
-      <div class="reels-frame">
-        <div class="reels">
-          <div class="reel" id="r1">🍒</div>
-          <div class="reel" id="r2">⭐</div>
-          <div class="reel" id="r3">💎</div>
-        </div>
-        <div class="lever" id="hint">ТРИ ОДИНАКОВЫХ СИМВОЛА = ДЖЕКПОТ</div>
-      </div>
+<section class="panel" id="wheel" hidden>
+<div class="title">✦ КОЛЕСО УДАЧИ ✦</div>
+<div class="wheelstage"><div class="pointer"></div><div class="wheel" id="wheelFace"><span>💎</span><span>⭐️</span><span>🍒</span><span>🎁</span><span>💎</span><span>⭐️</span><span>🍒</span><span>🎁</span></div></div>
+<div class="result" id="wmsg">Сделай ставку и крути колесо!</div>
+<div class="controls"><button class="secondary" id="wbet">Ставка: 100</button><button id="wplay">🎡 Крутить</button></div>
+</section>
 
-      <div class="result" id="result">Нажми «Крутить» и испытай удачу!</div>
+<section class="panel blackjack" id="bj" hidden>
+<div class="title" style="text-align:center">♠️ БЛЭКДЖЕК ♠️</div>
+<div class="hand"><div class="hand-title"><span>Дилер</span><span id="dscore">Очки: —</span></div><div class="cards" id="dcards"></div></div>
+<div class="hand"><div class="hand-title"><span>Твои карты</span><span id="pscore">Очки: 0</span></div><div class="cards" id="pcards"></div></div>
+<div class="bjmsg" id="bmsg">Выбери ставку и нажми «Раздать».</div>
+<div class="bjcontrols"><select id="bet"><option value="100">Ставка: 100</option><option value="250">Ставка: 250</option><option value="500">Ставка: 500</option></select><button id="deal">Раздать</button><button class="secondary" id="hit" disabled>Ещё карту</button><button class="secondary" id="stand" disabled>Хватит</button></div>
+</section>
 
-      <div class="controls">
-        <button class="secondary" id="bet" type="button">Ставка: 100</button>
-        <button id="play" type="button">🎰 Крутить</button>
-      </div>
-    </section>
+<div class="nav"><div>👤 Профиль</div><div>🎁 Бонусы</div><div>🏆 Рейтинг</div></div>
+<p class="note">Игра использует виртуальные монеты и не предполагает реальные денежные ставки.</p>
+</main>
 
-    <div class="nav">
-      <div>👤 Профиль</div>
-      <div>🎁 Бонусы</div>
-      <div>🏆 Рейтинг</div>
-    </div>
+<script>
+(()=>{
+let money=1000,slotBet=100,wheelBet=100,busy=false,active=false,deck=[],player=[],dealer=[],bet=0,reveal=false,rotation=0;
+const $=id=>document.getElementById(id), balance=$("balance"), panels=["slots","wheel","bj"];
+function update(){
+ balance.textContent=Math.floor(money);
+ $("splay").disabled=busy||money<slotBet;
+ $("wplay").disabled=busy||money<wheelBet;
+ $("deal").disabled=active||money<+$("bet").value;
+}
+document.querySelectorAll(".game").forEach(b=>b.onclick=()=>{
+ panels.forEach(id=>$(id).hidden=id!==b.dataset.game);
+ document.querySelectorAll(".game").forEach(x=>x.classList.toggle("active",x===b));
+});
 
-    <p class="notice">
-      Демонстрационная игра на виртуальные монеты. Монеты не имеют денежной
-      стоимости, не продаются и не выводятся. Результаты случайны.
-    </p>
-  </main>
+$("sbet").onclick=()=>{slotBet=slotBet===100?250:slotBet===250?500:100;$("sbet").textContent="Ставка: "+slotBet;update()};
+$("splay").onclick=()=>{
+ if(busy||money<slotBet)return;
+ money-=slotBet;busy=true;$("smsg").textContent="Барабаны крутятся…";
+ const reels=[$("r1"),$("r2"),$("r3")], symbols=["🍒","⭐️","💎","7️⃣","🍀"];
+ reels.forEach(x=>x.classList.remove("win"));
+ reels.forEach(x=>x.classList.add("spin"));update();
+ let n=0,t=setInterval(()=>{
+  reels.forEach(x=>x.textContent=symbols[Math.random()*symbols.length|0]);
+  if(++n<14)return;
+  clearInterval(t);
+  let res=reels.map(()=>symbols[Math.random()*symbols.length|0]);
+  reels.forEach((x,i)=>{x.textContent=res[i];x.classList.remove("spin")});
+  busy=false;
+  if(res[0]===res[1]&&res[1]===res[2]){
+   let mult={"🍒":5,"⭐️":8,"💎":12,"7️⃣":20,"🍀":10}[res[0]],win=slotBet*mult;
+   money+=win;reels.forEach(x=>x.classList.add("win"));$("smsg").textContent="Джекпот! Выигрыш: "+win+" монет!";
+  }else if(res[0]===res[1]||res[1]===res[2]||res[0]===res[2]){
+   money+=slotBet*2;$("smsg").textContent="Два одинаковых! Выигрыш: "+slotBet*2+".";
+  }else $("smsg").textContent="Не повезло — попробуй ещё раз!";
+  update();
+ },90);
+};
 
-  <script>
-    const BALANCE_KEY = 'luckyGamesBalance';
-    const STARTING_BALANCE = 100000;
-    const symbols = ['🍒', '⭐', '💎', '🍀', '7️⃣', '🔔'];
+$("wbet").onclick=()=>{wheelBet=wheelBet===100?250:wheelBet===250?500:100;$("wbet").textContent="Ставка: "+wheelBet;update()};
+$("wplay").onclick=()=>{
+ if(busy||money<wheelBet)return;
+ money-=wheelBet;busy=true;$("wmsg").textContent="Колесо вращается…";update();
+ let outcomes=[["💎 Джекпот! Выигрыш x5!",5],["⭐️ Выигрыш x2!",2],["🍒 Выигрыш x1.5!",1.5],["🎁 Пустой сектор!",0],
+ ["💎 Джекпот! Выигрыш x5!",5],["⭐️ Выигрыш x2!",2],["🍒 Выигрыш x1.5!",1.5],["🎁 Пустой сектор!",0]];
+ let i=Math.random()*8|0,angle=360-(i*45+22.5);
+ rotation+=1800+angle;$("wheelFace").style.transform=`rotate(${rotation}deg)`;
+ setTimeout(()=>{let [text,mult]=outcomes[i],win=wheelBet*mult;money+=win;busy=false;$("wmsg").textContent=win?text+" +"+win+" монет.":text;update()},3050);
+};
 
-    const $ = id => document.getElementById(id);
-
-    function loadBalance() {
-      try {
-        const saved = localStorage.getItem(BALANCE_KEY);
-
-        if (saved !== null) {
-          const value = Number(saved);
-
-          if (Number.isSafeInteger(value) && value >= 0) {
-            return value;
-          }
-        }
-      } catch (error) {
-        console.warn('Не удалось прочитать сохранённый баланс.', error);
-      }
-
-      return STARTING_BALANCE;
-    }
-
-    let balance = loadBalance();
-    let bet = 100;
-    let mode = 'slots';
-    let busy = false;
-
-    function render() {
-      $('balance').textContent = balance.toLocaleString('ru-RU') + ' 🪙';
-      $('bet').textContent = 'Ставка: ' + bet;
-
-      try {
-        localStorage.setItem(BALANCE_KEY, String(balance));
-      } catch (error) {
-        console.warn('Не удалось сохранить баланс.', error);
-      }
-    }
-
-    function randomSymbol() {
-      return symbols[Math.floor(Math.random() * symbols.length)];
-    }
-
-    function delay(ms) {
-      return new Promise(resolve => setTimeout(resolve, ms));
-    }
-
-    function setBusy(value) {
-      busy = value;
-      $('play').disabled = value;
-      $('bet').disabled = value;
-      $('slotTab').disabled = value;
-      $('wheelTab').disabled = value;
-    }
-
-    $('bet').addEventListener('click', () => {
-      if (busy) return;
-
-      bet = bet === 100 ? 250 : bet === 250 ? 500 : 100;
-      render();
-    });
-
-    async function spinSlots() {
-      if (busy) return;
-
-      if (balance < bet) {
-        $('result').textContent = 'Недостаточно виртуальных монет.';
-        return;
-      }
-
-      setBusy(true);
-      balance -= bet;
-      render();
-      $('result').textContent = 'Барабаны вращаются…';
-
-      const reels = [$('r1'), $('r2'), $('r3')];
-      const finalSymbols = [randomSymbol(), randomSymbol(), randomSymbol()];
-
-      reels.forEach(reel => {
-        reel.classList.remove('win');
-        reel.classList.add('spinning');
-      });
-
-      await Promise.all(reels.map(async (reel, index) => {
-        const ticks = 13 + index * 7;
-
-        for (let i = 0; i < ticks; i++) {
-          reel.textContent = randomSymbol();
-          await delay(75);
-        }
-
-        reel.textContent = finalSymbols[index];
-        reel.classList.remove('spinning');
-      }));
-
-      let win = 0;
-     
-      let message = 'В этот раз без выигрыша. Попробуй ещё раз!';
-
-      if (finalSymbols[0] === finalSymbols[1] &&
-          finalSymbols[1] === finalSymbols[2]) {
-        win = bet * 10;
-        message = '✨ ДЖЕКПОТ! Три одинаковых символа! +' +
-          win.toLocaleString('ru-RU') + ' 🪙';
-      } else if (
-        finalSymbols[0] === finalSymbols[1] ||
-        finalSymbols[1] === finalSymbols[2] ||
-        finalSymbols[0] === finalSymbols[2]
-      ) {
-        win = bet * 2;
-        message = '🎉 Совпадение! Выигрыш: +' +
-          win.toLocaleString('ru-RU') + ' 🪙';
-      }
-
-      balance += win;
-      $('result').textContent = message;
-
-      if (win > 0) {
-        reels.forEach(reel => reel.classList.add('win'));
-      }
-
-      render();
-      setBusy(false);
-    }
-
-    async function spinWheel() {
-      if (busy) return;
-
-      if (balance < bet) {
-        $('result').textContent = 'Недостаточно виртуальных монет.';
-        return;
-      }
-
-      setBusy(true);
-      balance -= bet;
-      render();
-      $('result').textContent = 'Колесо вращается…';
-
-      const numbers = [$('r1'), $('r2'), $('r3')];
-      numbers.forEach(reel => reel.classList.remove('win'));
-
-      for (let i = 0; i < 18; i++) {
-        $('r1').textContent = '🎡';
-        $('r2').textContent = String(Math.floor(Math.random() * 10));
-        $('r3').textContent = '✨';
-        await delay(85);
-      }
-
-      const number = Math.floor(Math.random() * 10);
-      const win = number === 7 ? bet * 5 : number >= 5 ? bet * 2 : 0;
-
-      $('r1').textContent = '🎡';
-      $('r2').textContent = String(number);
-      $('r3').textContent = number === 7 ? '💎' : '✨';
-
-      balance += win;
-
-      if (win > 0) {
-        $('result').textContent = '🎉 Колесо принесло +' +
-          win.toLocaleString('ru-RU') + ' 🪙';
-        numbers.forEach(reel => reel.classList.add('win'));
-      } else {
-        $('result').textContent = 'Выпало ' + number + '. Выигрыша нет.';
-      }
-
-      render();
-      setBusy(false);
-    }
-
-    $('play').addEventListener('click', () => {
-      if (mode === 'slots') {
-        spinSlots();
-      } else {
-        spinWheel();
-      }
-    });
-
-    function setMode(newMode) {
-      if (busy) return;
-
-      mode = newMode;
-      $('slotTab').classList.toggle('active', mode === 'slots');
-      $('wheelTab').classList.toggle('active', mode === 'wheel');
-
-      if (mode === 'slots') {
-        $('gameTitle').textContent = '✦ LUCKY SLOTS ✦';
-        $('hint').textContent = 'ТРИ ОДИНАКОВЫХ СИМВОЛА = ДЖЕКПОТ';
-        $('result').textContent = 'Нажми «Крутить» и испытай удачу!';
-        $('play').textContent = '🎰 Крутить';
-        $('r1').textContent = '🍒';
-        $('r2').textContent = '⭐';
-        $('r3').textContent = '💎';
-      } else {
-        $('gameTitle').textContent = '✦ WHEEL OF LUCK ✦';
-        $('hint').textContent = '7 = x5 • 5–9 = x2';
-        $('result').textContent = 'Нажми «Играть», чтобы запустить колесо.';
-        $('play').textContent = '🎡 Играть';
-        $('r1').textContent = '🎡';
-        $('r2').textContent = '?';
-        $('r3').textContent = '✨';
-      }
-    }
-
-    $('slotTab').addEventListener('click', () => setMode('slots'));
-    $('wheelTab').addEventListener('click', () => setMode('wheel'));
-
-    const telegramApp = window.Telegram?.WebApp;
-    if (telegramApp) {
-      telegramApp.ready();
-      telegramApp.expand();
-    }
-
-    render();
-  </script>
+const suits=["♠️","♥️","♦️","♣️"],ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+function shuffle(){
+ deck=suits.flatMap(s=>ranks.map(r=>({s,r})));
+ for(let i=deck.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}
+}
+function draw(hand){if(!deck.length)shuffle();hand.push(deck.pop())}
+function score(hand){
+ let total=0,aces=0;
+ hand.forEach(c=>{if(c.r==="A"){total+=11;aces++}else total+=["J","Q","K"].includes(c.r)?10:+c.r});
+ while(total>21&&aces-- >0)total-=10;
+ return total;
+}
+function renderCards(el,hand,hide=false){
+ el.replaceChildren();
+ hand.forEach((c,i)=>{
+  let d=document.createElement("div"),covered=hide&&i===1;
+  d.className="card"+(covered?" cover":(c.s==="♥️"||c.s==="♦️"?" red":""));
+  d.textContent=covered?"★":c.r+c.s;el.appendChild(d);
+ });
+}
+function render(){
+ renderCards($("pcards"),player);renderCards($("dcards"),dealer,active&&!reveal);
+ $("pscore").textContent="Очки: "+(player.length?score(player):0);
+ $("dscore").textContent=reveal?"Очки: "+score(dealer):dealer.length?"Открытая карта: "+score([dealer[0]]):"Очки: —";
+ $("bet").disabled=active;$("hit").disabled=!active;$("stand").disabled=!active;update();
+}
+function finish(text,payout=0){money+=payout;active=false;reveal=true;$("bmsg").textContent=text;render()}
+$("deal").onclick=()=>{
+ bet=+$("bet").value;if(active||money<bet)return;
+ money-=bet;player=[];dealer=[];active=true;reveal=false;
+ shuffle();draw(player);draw(dealer);draw(player);draw(dealer);
+ let p=score(player)===21,d=score(dealer)===21;
+ if(p&&d)finish("Ничья! Ставка возвращена.",bet);
+ else if(p)finish("Блэкджек! Выигрыш 3:2.",bet*2.5);
+ else if(d)finish("У дилера блэкджек. В этот раз не повезло.");
+ else{$("bmsg").textContent="Твой ход: возьми карту или остановись.";render()}
+};
+$("hit").onclick=()=>{
+ if(!active)return;draw(player);
+ if(score(player)>21)finish("Перебор! Победил дилер.");
+ else render();
+};
+$("stand").onclick=()=>{
+ if(!active)return;reveal=true;
+ while(score(dealer)<17)draw(dealer);
+ let p=score(player),d=score(dealer);
+ if(d>21||p>d)finish("Ты выиграл!",bet*2);
+ else if(p===d)finish("Ничья! Ставка возвращена.",bet);
+ else finish("Дилер выиграл.");
+};
+$("bet").onchange=update;
+render();update();
+})();
+</script>
 </body>
 </html>
